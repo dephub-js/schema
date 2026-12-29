@@ -1,4 +1,5 @@
-import { assertEqual, assertThrows, test } from '@dephub/assert';
+import { equal, throws } from 'node:assert';
+import { test } from 'node:test';
 
 import { void as void_ } from './void.ts';
 
@@ -6,15 +7,15 @@ await test('VoidSchema', async () => {
   const data = undefined;
   const VoidSchema = void_();
 
-  assertEqual(VoidSchema.kind, 'VoidSchema');
-  assertEqual(VoidSchema.type, 'void');
+  equal(VoidSchema.kind, 'VoidSchema');
+  equal(VoidSchema.type, 'void');
 
-  assertEqual(VoidSchema.parse(data), undefined);
-  assertEqual(await VoidSchema.parseAsync(data), undefined);
+  equal(VoidSchema.parse(data), undefined);
+  equal(await VoidSchema.parseAsync(data), undefined);
 
-  assertThrows(() => VoidSchema.parse(null));
-  assertThrows(() => VoidSchema.parse(0));
-  assertThrows(() => VoidSchema.parse(''));
-  assertThrows(() => VoidSchema.parse(false));
-  assertThrows(() => VoidSchema.parse({}));
+  throws(() => VoidSchema.parse(null));
+  throws(() => VoidSchema.parse(0));
+  throws(() => VoidSchema.parse(''));
+  throws(() => VoidSchema.parse(false));
+  throws(() => VoidSchema.parse({}));
 });

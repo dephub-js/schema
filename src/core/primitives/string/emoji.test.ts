@@ -1,4 +1,5 @@
-import { assertEqual, test } from '@dephub/assert';
+import { equal } from 'node:assert';
+import { test } from 'node:test';
 
 import { emoji } from './emoji.ts';
 
@@ -6,14 +7,14 @@ await test('EmojiSchema', async () => {
   const data = '🚀';
   const EmojiSchema = emoji();
 
-  assertEqual(EmojiSchema.kind, 'EmojiSchema');
-  assertEqual(EmojiSchema.type, 'string');
+  equal(EmojiSchema.kind, 'EmojiSchema');
+  equal(EmojiSchema.type, 'string');
 
-  assertEqual(EmojiSchema.parse(data), data);
-  assertEqual(await EmojiSchema.parseAsync(data), data);
+  equal(EmojiSchema.parse(data), data);
+  equal(await EmojiSchema.parseAsync(data), data);
 
-  assertEqual(EmojiSchema.parse('👻'), '👻');
-  assertEqual(EmojiSchema.parse('✨🔥'), '✨🔥');
-  assertEqual(EmojiSchema.parse('👨‍💻'), '👨‍💻');
-  assertEqual(EmojiSchema.parse('🇺🇳'), '🇺🇳');
+  equal(EmojiSchema.parse('👻'), '👻');
+  equal(EmojiSchema.parse('✨🔥'), '✨🔥');
+  equal(EmojiSchema.parse('👨‍💻'), '👨‍💻');
+  equal(EmojiSchema.parse('🇺🇳'), '🇺🇳');
 });

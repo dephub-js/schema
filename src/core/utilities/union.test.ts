@@ -1,4 +1,5 @@
-import { assertEqual, assertRejects, assertThrows, test } from '@dephub/assert';
+import { equal, rejects, throws } from 'node:assert';
+import { test } from 'node:test';
 
 import { string } from '#/core/primitives/string/string.ts';
 
@@ -8,15 +9,15 @@ await test('union', async () => {
   const UnionString = union([string(), string()]);
 
   // 1. Accepts valid value
-  assertEqual(UnionString.parse('hello'), 'hello');
+  equal(UnionString.parse('hello'), 'hello');
 
   // 2. Throws when all options fail
-  assertThrows(() => UnionString.parse(123));
+  throws(() => UnionString.parse(123));
 
   // 3. Async behavior
-  assertEqual(await UnionString.parseAsync('world'), 'world');
+  equal(await UnionString.parseAsync('world'), 'world');
 
-  await assertRejects(() => UnionString.parseAsync(123));
+  await rejects(() => UnionString.parseAsync(123));
 
   // 4. Returns first successful match
   const FirstMatch = union([
@@ -24,5 +25,5 @@ await test('union', async () => {
     string().transform((s) => `x-${s}`),
   ]);
 
-  assertEqual(FirstMatch.parse('a'), 'A');
+  equal(FirstMatch.parse('a'), 'A');
 });

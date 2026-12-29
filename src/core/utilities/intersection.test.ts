@@ -1,10 +1,5 @@
-import {
-  assertDeepEqual,
-  assertEqual,
-  assertRejects,
-  assertThrows,
-  test,
-} from '@dephub/assert';
+import { deepEqual, equal, rejects, throws } from 'node:assert';
+import test from 'node:test';
 
 import { number } from '#/core/primitives/number/number.ts';
 import { string } from '#/core/primitives/string/string.ts';
@@ -19,12 +14,12 @@ await test('intersection', async () => {
 
   // 1. Basic merge
   const data = { a: 'hello', b: 42 };
-  assertDeepEqual(AB.parse(data), data);
-  assertEqual(AB.kind, 'IntersectionSchema');
+  deepEqual(AB.parse(data), data);
+  equal(AB.kind, 'IntersectionSchema');
 
   // 2. Requires both schemas
-  assertThrows(() => AB.parse({ a: 'hello' }));
-  assertThrows(() => AB.parse({ b: 42 }));
+  throws(() => AB.parse({ a: 'hello' }));
+  throws(() => AB.parse({ b: 42 }));
 
   // 3. Aggregates issues
   try {
@@ -32,15 +27,15 @@ await test('intersection', async () => {
   } catch (e) {
     if (e instanceof SchemaError) {
       // Should contain both errors
-      assertEqual(e.issues.length, 2);
+      equal(e.issues.length, 2);
     }
   }
 
   // 4. Async parsing
   const asyncResult = await AB.parseAsync(data);
-  assertDeepEqual(asyncResult, data);
+  deepEqual(asyncResult, data);
 
-  await assertRejects(() => AB.parseAsync({ a: 123, b: 'nope' }));
+  await rejects(() => AB.parseAsync({ a: 123, b: 'nope' }));
 
   // 5. Overlapping keys (deep merge)
   const Left = object({ user: object({ name: string() }) });
@@ -51,7 +46,7 @@ await test('intersection', async () => {
     user: { age: 25, name: 'Alice' },
   });
 
-  assertDeepEqual(merged, {
+  deepEqual(merged, {
     user: { age: 25, name: 'Alice' },
   });
 
@@ -60,8 +55,8 @@ await test('intersection', async () => {
   const ConflictB = object({ value: number() });
   const Conflict = intersection(ConflictA, ConflictB);
 
-  assertThrows(() => Conflict.parse({ value: 'hello' }));
-  assertThrows(() => Conflict.parse({ value: 123 }));
+  throws(() => Conflict.parse({ value: 'hello' }));
+  throws(() => Conflict.parse({ value: 123 }));
 
   // 7. Nested conflict path
   const NestedA = object({ user: object({ value: string() }) });
@@ -80,10 +75,10 @@ await test('intersection', async () => {
   const ArrIntersection = intersection(ArrA, ArrB);
 
   const arrData = [{ x: 1, y: 2 }];
-  assertDeepEqual(ArrIntersection.parse(arrData), arrData);
+  deepEqual(ArrIntersection.parse(arrData), arrData);
 
   // 9. Array length mismatch (merge failure)
-  assertThrows(() => ArrIntersection.parse([{ x: 1 }, { x: 2, y: 3 }]));
+  throws(() => ArrIntersection.parse([{ x: 1 }, { x: 2, y: 3 }]));
 
   // 10. Date merging
   const DateA = object({ d: string().transform((s) => new Date(s)) });
@@ -94,7 +89,7 @@ await test('intersection', async () => {
   const dateResult = DateIntersection.parse(dateInput);
 
   // eslint-disable-next-line no-implicit-coercion
-  assertEqual(+dateResult.d, +new Date('2020-01-01'));
+  equal(+dateResult.d, +new Date('2020-01-01'));
 
   // 11. Transformation interaction
   const Trim = object({
@@ -108,7 +103,7 @@ await test('intersection', async () => {
   const TransformIntersection = intersection(Trim, Upper);
 
   // This should FAIL because "trimmed" !== "uppercased"
-  assertThrows(() => TransformIntersection.parse({ name: '  hello  ' }));
+  throws(() => TransformIntersection.parse({ name: '  hello  ' }));
 
   // 12. Identical transformations should pass
   const Trim2 = object({
@@ -117,7 +112,7 @@ await test('intersection', async () => {
 
   const SameTransform = intersection(Trim, Trim2);
 
-  assertDeepEqual(SameTransform.parse({ name: '  hello  ' }), {
+  deepEqual(SameTransform.parse({ name: '  hello  ' }), {
     name: 'hello',
   });
 });

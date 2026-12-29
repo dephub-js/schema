@@ -1,4 +1,5 @@
-import { assertEqual, assertRejects, assertThrows, test } from '@dephub/assert';
+import { equal, rejects, throws } from 'node:assert';
+import { test } from 'node:test';
 
 import { string } from '#/core/primitives/string/string.ts';
 
@@ -11,15 +12,15 @@ await test('pipe', async () => {
   );
 
   // 1. Pipes transformations correctly
-  assertEqual(TrimUpper.parse('  hello  '), 'HELLO');
+  equal(TrimUpper.parse('  hello  '), 'HELLO');
 
   // 2. Throws if first schema fails
-  assertThrows(() => TrimUpper.parse(123));
+  throws(() => TrimUpper.parse(123));
 
   // 3. Async behavior
-  assertEqual(await TrimUpper.parseAsync('  world  '), 'WORLD');
+  equal(await TrimUpper.parseAsync('  world  '), 'WORLD');
 
-  await assertRejects(() => TrimUpper.parseAsync(123));
+  await rejects(() => TrimUpper.parseAsync(123));
 
   // 4. Throws if second schema fails
   const FailSecond = pipe(
@@ -29,5 +30,5 @@ await test('pipe', async () => {
     }),
   );
 
-  assertThrows(() => FailSecond.parse('ok'));
+  throws(() => FailSecond.parse('ok'));
 });

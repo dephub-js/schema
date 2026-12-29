@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 /* eslint-disable @typescript-eslint/no-extraneous-class */
-import { assertEqual, assertThrows, test } from '@dephub/assert';
+import { equal, throws } from 'node:assert';
+import { test } from 'node:test';
 
 import { instanceof as instanceof_ } from './instance.ts';
 
@@ -17,34 +18,34 @@ await test('InstanceofSchema', () => {
 
   const UserSchema = instanceof_(User);
 
-  assertEqual(UserSchema.kind, 'CustomSchema');
+  equal(UserSchema.kind, 'CustomSchema');
 
   // 1. Validates direct instances
   const bob = new User('Bob');
-  assertEqual(UserSchema.parse(bob), bob);
+  equal(UserSchema.parse(bob), bob);
 
   // 2. Validates inherited instances (subclasses)
   const alice = new Admin('Alice');
-  assertEqual(UserSchema.parse(alice), alice);
+  equal(UserSchema.parse(alice), alice);
 
   // 3. Should throw on unrelated classes
-  assertThrows(() => UserSchema.parse(new NotAUser()));
+  throws(() => UserSchema.parse(new NotAUser()));
 
   // 4. Should throw on primitives/objects that aren't instances
-  assertThrows(() => UserSchema.parse({ name: 'Bob' }));
-  assertThrows(() => UserSchema.parse(null));
-  assertThrows(() => UserSchema.parse(undefined));
+  throws(() => UserSchema.parse({ name: 'Bob' }));
+  throws(() => UserSchema.parse(null));
+  throws(() => UserSchema.parse(undefined));
 
   // 5. Validation with custom message
   const CustomMsgSchema = instanceof_(User, 'Must be a User instance');
   const result = CustomMsgSchema.parse(bob);
-  assertEqual(result, bob);
+  equal(result, bob);
 
-  assertThrows(() => CustomMsgSchema.parse({}));
+  throws(() => CustomMsgSchema.parse({}));
 
   // 6. Test with built-in classes
   const DateSchema = instanceof_(Date);
   const now = new Date();
-  assertEqual(DateSchema.parse(now), now);
-  assertThrows(() => DateSchema.parse('2024-01-01'));
+  equal(DateSchema.parse(now), now);
+  throws(() => DateSchema.parse('2024-01-01'));
 });

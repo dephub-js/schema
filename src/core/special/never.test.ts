@@ -1,12 +1,13 @@
-import { assertEqual, assertThrows, test } from '@dephub/assert';
+import { equal, throws } from 'node:assert';
+import { test } from 'node:test';
 
 import { never } from './never.ts';
 
 await test('NeverSchema', async () => {
   const NeverSchema = never();
 
-  assertEqual(NeverSchema.kind, 'NeverSchema');
-  assertEqual(NeverSchema.type, 'never');
+  equal(NeverSchema.kind, 'NeverSchema');
+  equal(NeverSchema.type, 'never');
 
   const values = [
     'string',
@@ -21,7 +22,7 @@ await test('NeverSchema', async () => {
   ];
 
   for (const value of values) {
-    assertThrows(() => NeverSchema.parse(value));
+    throws(() => NeverSchema.parse(value));
 
     try {
       await NeverSchema.parseAsync(value);

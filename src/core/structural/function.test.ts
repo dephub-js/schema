@@ -1,4 +1,5 @@
-import { assertEqual, assertThrows, test } from '@dephub/assert';
+import { equal, throws } from 'node:assert';
+import { test } from 'node:test';
 
 import { number } from '#/core/primitives/number/number.ts';
 import { string } from '#/core/primitives/string/string.ts';
@@ -11,20 +12,20 @@ await test('FunctionSchema', async () => {
     output: number(),
   });
 
-  assertEqual(schema.kind, 'FunctionSchema');
-  assertEqual(schema.type, 'function');
+  equal(schema.kind, 'FunctionSchema');
+  equal(schema.type, 'function');
 
   // 1. Test Synchronous Validation
   const validFn = (name: string) => name.length;
   const wrapped = schema.parse(validFn);
 
-  assertEqual(wrapped('hello'), 5);
-  assertThrows(() => wrapped(123 as never));
+  equal(wrapped('hello'), 5);
+  throws(() => wrapped(123 as never));
 
   // 2. Test Return Value Validation
   const badReturnFn = (_: string) => 'not-a-number';
   const wrappedBad = schema.parse(badReturnFn);
-  assertThrows(() => wrappedBad('test'));
+  throws(() => wrappedBad('test'));
 
   // 3. Test Asynchronous Validation
   const asyncFn = async (n: number) => await Promise.resolve(n * 2);
@@ -34,13 +35,13 @@ await test('FunctionSchema', async () => {
   });
   const wrappedAsync = await asyncSchema.parseAsync(asyncFn);
 
-  assertEqual(await wrappedAsync(10), 20);
+  equal(await wrappedAsync(10), 20);
 
   // 4. Test Sync error when calling async function in sync parse
   const wrappedAsyncInSync = schema.parse(asyncFn);
-  assertThrows(() => wrappedAsyncInSync('test'));
+  throws(() => wrappedAsyncInSync('test'));
 
   // 5. Test invalid data types
-  assertThrows(() => schema.parse('not a function'));
-  assertThrows(() => schema.parse(null));
+  throws(() => schema.parse('not a function'));
+  throws(() => schema.parse(null));
 });

@@ -1,4 +1,5 @@
-import { assertEqual, assertThrows, test } from '@dephub/assert';
+import { equal, throws } from 'node:assert';
+import { test } from 'node:test';
 
 import { number } from '#/core/primitives/number/number.ts';
 import { string } from '#/core/primitives/string/string.ts';
@@ -9,13 +10,13 @@ await test('PromiseSchema', async () => {
   const InnerSchema = string();
   const PromiseSchema = promise(InnerSchema);
 
-  assertEqual(PromiseSchema.kind, 'PromiseSchema');
-  assertEqual(PromiseSchema.type, 'promise');
+  equal(PromiseSchema.kind, 'PromiseSchema');
+  equal(PromiseSchema.type, 'promise');
 
   // 1. Validates resolved values asynchronously
   const validPromise = Promise.resolve('hello');
   const result = await PromiseSchema.parseAsync(await validPromise);
-  assertEqual(result, 'hello');
+  equal(result, 'hello');
 
   // 2. Throws when the resolved value fails inner schema validation
   const invalidValuePromise = Promise.resolve(123);
@@ -37,12 +38,9 @@ await test('PromiseSchema', async () => {
 
   // 4. Synchronous parse should always throw SCHEMA_THROW_SYNC
   // Based on your implementation, this schema cannot be used synchronously
-  assertThrows(() => PromiseSchema.parse(validPromise));
+  throws(() => PromiseSchema.parse(validPromise));
 
   // 5. Works with complex inner schemas
   const ComplexPromiseSchema = promise(number());
-  assertEqual(
-    await ComplexPromiseSchema.parseAsync(await Promise.resolve(42)),
-    42,
-  );
+  equal(await ComplexPromiseSchema.parseAsync(await Promise.resolve(42)), 42);
 });

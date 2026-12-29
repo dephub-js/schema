@@ -1,4 +1,5 @@
-import { assertEqual, test } from '@dephub/assert';
+import { equal } from 'node:assert';
+import { test } from 'node:test';
 
 import { email } from './email.ts';
 
@@ -6,20 +7,20 @@ await test('EmailSchema', async () => {
   const data = 'user@example.com';
   const EmailSchema = email();
 
-  assertEqual(EmailSchema.kind, 'EmailSchema');
-  assertEqual(EmailSchema.type, 'string');
+  equal(EmailSchema.kind, 'EmailSchema');
+  equal(EmailSchema.type, 'string');
 
-  assertEqual(EmailSchema.parse(data), data);
-  assertEqual(await EmailSchema.parseAsync(data), data);
+  equal(EmailSchema.parse(data), data);
+  equal(await EmailSchema.parseAsync(data), data);
 
-  assertEqual(
+  equal(
     EmailSchema.parse('john.doe@sub.domain.org'),
     'john.doe@sub.domain.org',
   );
-  assertEqual(EmailSchema.parse('plus+tag@gmail.com'), 'plus+tag@gmail.com');
-  assertEqual(
+  equal(EmailSchema.parse('plus+tag@gmail.com'), 'plus+tag@gmail.com');
+  equal(
     EmailSchema.parse('underscore_test@internal.net'),
     'underscore_test@internal.net',
   );
-  assertEqual(EmailSchema.parse('123@example.com'), '123@example.com');
+  equal(EmailSchema.parse('123@example.com'), '123@example.com');
 });

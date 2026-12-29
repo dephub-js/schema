@@ -1,4 +1,5 @@
-import { assertEqual, assertRejects, assertThrows, test } from '@dephub/assert';
+import { equal, rejects, throws } from 'node:assert';
+import { test } from 'node:test';
 
 import { string } from '#/core/primitives/string/string.ts';
 
@@ -8,20 +9,20 @@ await test('optional', async () => {
   const OptionalString = optional(string());
 
   // 1. Accepts undefined
-  assertEqual(OptionalString.parse(undefined), undefined);
+  equal(OptionalString.parse(undefined), undefined);
 
   // 2. Parses valid value
-  assertEqual(OptionalString.parse('hello'), 'hello');
+  equal(OptionalString.parse('hello'), 'hello');
 
   // 3. Throws on invalid input
-  assertThrows(() => OptionalString.parse(123));
+  throws(() => OptionalString.parse(123));
 
   // 4. Async behavior
-  assertEqual(await OptionalString.parseAsync(undefined), undefined);
-  assertEqual(await OptionalString.parseAsync('world'), 'world');
+  equal(await OptionalString.parseAsync(undefined), undefined);
+  equal(await OptionalString.parseAsync('world'), 'world');
 
-  await assertRejects(() => OptionalString.parseAsync(123));
+  await rejects(() => OptionalString.parseAsync(123));
 
   // 5. Null should NOT be accepted
-  assertThrows(() => OptionalString.parse(null));
+  throws(() => OptionalString.parse(null));
 });

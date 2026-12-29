@@ -1,4 +1,5 @@
-import { assertEqual, test } from '@dephub/assert';
+import { equal } from 'node:assert';
+import { test } from 'node:test';
 
 import { boolean } from './boolean.ts';
 
@@ -6,16 +7,16 @@ await test('BooleanSchemaCoerced', async () => {
   const data = true;
   const BooleanSchema = boolean();
 
-  assertEqual(BooleanSchema.kind, 'BooleanSchemaCoerced');
-  assertEqual(BooleanSchema.type, 'boolean');
+  equal(BooleanSchema.kind, 'BooleanSchemaCoerced');
+  equal(BooleanSchema.type, 'boolean');
 
-  assertEqual(BooleanSchema.parse(data), data);
-  assertEqual(await BooleanSchema.parseAsync(data), data);
+  equal(BooleanSchema.parse(data), data);
+  equal(await BooleanSchema.parseAsync(data), data);
 
-  assertEqual(BooleanSchema.parse(1), true);
-  assertEqual(BooleanSchema.parse(0), false);
-  assertEqual(BooleanSchema.parse('true'), true);
-  assertEqual(BooleanSchema.parse(''), false);
-  assertEqual(BooleanSchema.parse(null), false);
-  assertEqual(BooleanSchema.parse(undefined), false);
+  equal(BooleanSchema.parse(1), true);
+  equal(BooleanSchema.parse(0), false);
+  equal(BooleanSchema.parse('true'), true);
+  equal(BooleanSchema.parse(''), false);
+  equal(BooleanSchema.parse(null), false);
+  equal(BooleanSchema.parse(undefined), false);
 });

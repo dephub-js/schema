@@ -1,4 +1,5 @@
-import { assertEqual, test } from '@dephub/assert';
+import { equal } from 'node:assert';
+import { test } from 'node:test';
 
 import { httpUrl, url } from './url.ts';
 
@@ -6,12 +7,12 @@ await test('URLSchema', async () => {
   const data = 'https://example.com/path?query=1';
   const URLSchema = url();
 
-  assertEqual(URLSchema.kind, 'URLSchema');
-  assertEqual(URLSchema.type, 'string');
+  equal(URLSchema.kind, 'URLSchema');
+  equal(URLSchema.type, 'string');
 
-  assertEqual(URLSchema.parse(data), data);
-  assertEqual(await URLSchema.parseAsync(data), data);
-  assertEqual(URLSchema.clone().clone().safeParse('').error?.issues.length, 1);
+  equal(URLSchema.parse(data), data);
+  equal(await URLSchema.parseAsync(data), data);
+  equal(URLSchema.clone().clone().safeParse('').error?.issues.length, 1);
 });
 
 await test('URLSchema normalization', () => {
@@ -19,18 +20,15 @@ await test('URLSchema normalization', () => {
   const input = '  https://EXAMPLE.com/path  ';
   const expected = 'https://example.com/path';
 
-  assertEqual(schema.parse(input), expected);
+  equal(schema.parse(input), expected);
 });
 
 await test('URLSchema constraints', () => {
   const hostSchema = url({ hostname: /google\.com$/ });
-  assertEqual(
-    hostSchema.parse('https://www.google.com'),
-    'https://www.google.com',
-  );
+  equal(hostSchema.parse('https://www.google.com'), 'https://www.google.com');
 
   const protocolSchema = url({ protocol: /^ftp$/ });
-  assertEqual(
+  equal(
     protocolSchema.parse('ftp://files.example.com'),
     'ftp://files.example.com',
   );

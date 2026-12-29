@@ -1,4 +1,5 @@
-import { assertEqual, test } from '@dephub/assert';
+import { equal } from 'node:assert';
+import { test } from 'node:test';
 
 import { SCHEMA_PATTERN } from '#internal/utils/symbols.ts';
 
@@ -8,14 +9,14 @@ await test('EnumSchema (Array)', async () => {
   const colors = ['red', 'blue', 'green'] as const;
   const ColorSchema = enumSchema(colors);
 
-  assertEqual(ColorSchema.kind, 'EnumSchema');
-  assertEqual(ColorSchema.type, 'enum');
+  equal(ColorSchema.kind, 'EnumSchema');
+  equal(ColorSchema.type, 'enum');
 
-  assertEqual(ColorSchema.parse('red'), 'red');
-  assertEqual(await ColorSchema.parseAsync('blue'), 'blue');
+  equal(ColorSchema.parse('red'), 'red');
+  equal(await ColorSchema.parseAsync('blue'), 'blue');
 
   const pattern = ColorSchema[SCHEMA_PATTERN]();
-  assertEqual(pattern.source, '^(red|blue|green)$');
+  equal(pattern.source, '^(red|blue|green)$');
 });
 
 // SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript parameter property is not supported in strip-only mode
@@ -26,8 +27,8 @@ await test('EnumSchema (Array)', async () => {
 //   }
 //   const DirectionSchema = enumSchema(Direction);
 
-//   assertEqual(DirectionSchema.parse('UP'), Direction.Up);
-//   assertEqual(DirectionSchema.parse('DOWN'), Direction.Down);
+//   equal(DirectionSchema.parse('UP'), Direction.Up);
+//   equal(DirectionSchema.parse('DOWN'), Direction.Down);
 // });
 
 await test('EnumSchema (Numeric)', () => {
@@ -37,6 +38,6 @@ await test('EnumSchema (Numeric)', () => {
   } as const;
   const StatusSchema = enumSchema(numericEnum);
 
-  assertEqual(StatusSchema.parse(1), 1);
-  assertEqual(StatusSchema.parse(0), 0);
+  equal(StatusSchema.parse(1), 1);
+  equal(StatusSchema.parse(0), 0);
 });

@@ -1,4 +1,5 @@
-import { assertEqual, assertRejects, assertThrows, test } from '@dephub/assert';
+import { equal, rejects, throws } from 'node:assert';
+import { test } from 'node:test';
 
 import { string } from '#/core/primitives/string/string.ts';
 
@@ -8,17 +9,17 @@ await test('exactOptional', async () => {
   const Exact = exactOptional(string());
 
   // 1. Parses valid value
-  assertEqual(Exact.parse('hello'), 'hello');
+  equal(Exact.parse('hello'), 'hello');
 
   // 2. Does NOT allow undefined (unlike optional)
-  assertThrows(() => Exact.parse(undefined));
+  throws(() => Exact.parse(undefined));
 
   // 3. Throws on invalid input
-  assertThrows(() => Exact.parse(123));
+  throws(() => Exact.parse(123));
 
   // 4. Async behavior
-  assertEqual(await Exact.parseAsync('world'), 'world');
+  equal(await Exact.parseAsync('world'), 'world');
 
-  await assertRejects(() => Exact.parseAsync(undefined));
-  await assertRejects(() => Exact.parseAsync(123));
+  await rejects(() => Exact.parseAsync(undefined));
+  await rejects(() => Exact.parseAsync(123));
 });

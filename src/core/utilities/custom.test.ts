@@ -1,9 +1,5 @@
-import {
-  assertDeepEqual,
-  assertEqual,
-  assertThrows,
-  test,
-} from '@dephub/assert';
+import { deepEqual, equal, throws } from 'node:assert';
+import { test } from 'node:test';
 
 import { isNumber } from '#internal/is/number.ts';
 
@@ -14,10 +10,10 @@ await test('CustomSchema', async () => {
   const isString = (val: unknown) => typeof val === 'string';
   const StringSchema = custom<string>(isString);
 
-  assertEqual(StringSchema.kind, 'CustomSchema');
-  assertEqual(StringSchema.type, 'custom');
-  assertEqual(StringSchema.parse('hello'), 'hello');
-  assertThrows(() => StringSchema.parse(123));
+  equal(StringSchema.kind, 'CustomSchema');
+  equal(StringSchema.type, 'custom');
+  equal(StringSchema.parse('hello'), 'hello');
+  throws(() => StringSchema.parse(123));
 
   // 2. Validation with custom message
   const positiveSchema = custom<number>((val) => {
@@ -27,8 +23,8 @@ await test('CustomSchema', async () => {
     return false;
   }, 'Value must be positive');
 
-  assertEqual(positiveSchema.parse(10), 10);
-  assertThrows(() => positiveSchema.parse(-5));
+  equal(positiveSchema.parse(10), 10);
+  throws(() => positiveSchema.parse(-5));
 
   // 3. Asynchronous validation
   const asyncSchema = custom<number>(async (val) => {
@@ -36,7 +32,7 @@ await test('CustomSchema', async () => {
     return val === 42;
   });
 
-  assertEqual(await asyncSchema.parseAsync(42), 42);
+  equal(await asyncSchema.parseAsync(42), 42);
 
   try {
     await asyncSchema.parseAsync(10);
@@ -47,9 +43,9 @@ await test('CustomSchema', async () => {
 
   // 4. Test Sync error when passing async function to sync parse
   const wrappedAsyncInSync = custom(async () => await Promise.resolve(true));
-  assertThrows(() => wrappedAsyncInSync.parse('any'));
+  throws(() => wrappedAsyncInSync.parse('any'));
 
   // 5. Test empty custom schema (defaults to passing everything)
   const emptySchema = custom();
-  assertDeepEqual(emptySchema.parse({ any: 'thing' }), { any: 'thing' });
+  deepEqual(emptySchema.parse({ any: 'thing' }), { any: 'thing' });
 });

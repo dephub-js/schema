@@ -1,4 +1,5 @@
-import { assertEqual, assertRejects, assertThrows, test } from '@dephub/assert';
+import { equal, rejects, throws } from 'node:assert';
+import { test } from 'node:test';
 
 import { string } from '#/core/primitives/string/string.ts';
 
@@ -9,17 +10,17 @@ await test('nonoptional', async () => {
   const NonOpt = nonoptional(Base);
 
   // 1. Accepts valid value
-  assertEqual(NonOpt.parse('hello'), 'hello');
+  equal(NonOpt.parse('hello'), 'hello');
 
   // 2. Rejects undefined even if inner allows it
-  assertThrows(() => NonOpt.parse(undefined));
+  throws(() => NonOpt.parse(undefined));
 
   // 3. Throws on invalid input
-  assertThrows(() => NonOpt.parse(123));
+  throws(() => NonOpt.parse(123));
 
   // 4. Async behavior
-  assertEqual(await NonOpt.parseAsync('world'), 'world');
+  equal(await NonOpt.parseAsync('world'), 'world');
 
-  await assertRejects(() => NonOpt.parseAsync(undefined));
-  await assertRejects(() => NonOpt.parseAsync(123));
+  await rejects(() => NonOpt.parseAsync(undefined));
+  await rejects(() => NonOpt.parseAsync(123));
 });

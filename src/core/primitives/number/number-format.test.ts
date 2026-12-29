@@ -1,4 +1,5 @@
-import { assertEqual, test } from '@dephub/assert';
+import { equal } from 'node:assert';
+import { test } from 'node:test';
 
 import { numberFormat } from './number-format.ts';
 
@@ -6,13 +7,13 @@ await test('NumberFormatSchema', async () => {
   const data = -2147483648;
   const NumberFormatSchema = numberFormat('int32');
 
-  assertEqual(NumberFormatSchema.kind, 'NumberSchema');
-  assertEqual(NumberFormatSchema.type, 'number');
+  equal(NumberFormatSchema.kind, 'NumberSchema');
+  equal(NumberFormatSchema.type, 'number');
 
-  assertEqual(NumberFormatSchema.parse(data), data);
-  assertEqual(await NumberFormatSchema.parseAsync(data), data);
+  equal(NumberFormatSchema.parse(data), data);
+  equal(await NumberFormatSchema.parseAsync(data), data);
 
-  assertEqual(
+  equal(
     NumberFormatSchema.clone().clone().safeParse(2147483648).error?.issues
       .length,
     1,

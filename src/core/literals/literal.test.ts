@@ -1,4 +1,5 @@
-import { assertEqual, test } from '@dephub/assert';
+import { equal } from 'node:assert';
+import { test } from 'node:test';
 
 import { SCHEMA_PATTERN } from '#internal/utils/symbols.ts';
 
@@ -8,30 +9,30 @@ await test('LiteralSchema (String)', async () => {
   const data = 'hello';
   const LiteralSchema = literal('hello');
 
-  assertEqual(LiteralSchema.kind, 'LiteralSchema');
-  assertEqual(LiteralSchema.type, 'literal');
+  equal(LiteralSchema.kind, 'LiteralSchema');
+  equal(LiteralSchema.type, 'literal');
 
-  assertEqual(LiteralSchema.parse(data), data);
-  assertEqual(await LiteralSchema.parseAsync(data), data);
+  equal(LiteralSchema.parse(data), data);
+  equal(await LiteralSchema.parseAsync(data), data);
 
   const pattern = LiteralSchema[SCHEMA_PATTERN]();
-  assertEqual(pattern.source, '^(hello)$');
+  equal(pattern.source, '^(hello)$');
 });
 
 await test('LiteralSchema (Number)', () => {
   const schema = literal(42);
-  assertEqual(schema.parse(42), 42);
+  equal(schema.parse(42), 42);
 });
 
 await test('LiteralSchema (Boolean)', () => {
   const schema = literal(true);
-  assertEqual(schema.parse(true), true);
+  equal(schema.parse(true), true);
 });
 
 await test('LiteralSchema (Null/Undefined)', () => {
   const nullSchema = literal(null);
-  assertEqual(nullSchema.parse(null), null);
+  equal(nullSchema.parse(null), null);
 
   const undefinedSchema = literal(undefined);
-  assertEqual(undefinedSchema.parse(undefined), undefined);
+  equal(undefinedSchema.parse(undefined), undefined);
 });

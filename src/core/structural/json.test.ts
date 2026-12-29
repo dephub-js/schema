@@ -1,9 +1,5 @@
-import {
-  assertDeepEqual,
-  assertEqual,
-  assertThrows,
-  test,
-} from '@dephub/assert';
+import { deepEqual, equal, throws } from 'node:assert';
+import test from 'node:test';
 
 import { json } from './json.ts';
 
@@ -11,14 +7,14 @@ await test('JSONSchema', async () => {
   const JSONSchema = json();
 
   // 1. Validate Primitives
-  assertEqual(JSONSchema.parse('hello'), 'hello');
-  assertEqual(JSONSchema.parse(123), 123);
-  assertEqual(JSONSchema.parse(true), true);
-  assertEqual(JSONSchema.parse(null), null);
+  equal(JSONSchema.parse('hello'), 'hello');
+  equal(JSONSchema.parse(123), 123);
+  equal(JSONSchema.parse(true), true);
+  equal(JSONSchema.parse(null), null);
 
   // 2. Validate Arrays (including nested)
   const validArray = [1, 'string', [true, null]];
-  assertDeepEqual(JSONSchema.parse(validArray), validArray);
+  deepEqual(JSONSchema.parse(validArray), validArray);
 
   // 3. Validate Objects (Record)
   const validObject = {
@@ -28,7 +24,7 @@ await test('JSONSchema', async () => {
       num: 1,
     },
   };
-  assertDeepEqual(JSONSchema.parse(validObject), validObject);
+  deepEqual(JSONSchema.parse(validObject), validObject);
 
   // 4. Validate Complex Nested Structure
   const complex = {
@@ -38,13 +34,13 @@ await test('JSONSchema', async () => {
       f: [true],
     },
   };
-  assertDeepEqual(JSONSchema.parse(complex), complex);
-  assertDeepEqual(await JSONSchema.parseAsync(complex), complex);
+  deepEqual(JSONSchema.parse(complex), complex);
+  deepEqual(await JSONSchema.parseAsync(complex), complex);
 
   // 5. Should throw on Non-JSON values
-  assertThrows(() => JSONSchema.parse(undefined));
-  assertThrows(() => JSONSchema.parse(Symbol('foo')));
-  assertThrows(() => JSONSchema.parse(() => {}));
-  assertThrows(() => JSONSchema.parse({ oops: undefined }));
-  assertThrows(() => JSONSchema.parse([Symbol('bar')]));
+  throws(() => JSONSchema.parse(undefined));
+  throws(() => JSONSchema.parse(Symbol('foo')));
+  throws(() => JSONSchema.parse(() => {}));
+  throws(() => JSONSchema.parse({ oops: undefined }));
+  throws(() => JSONSchema.parse([Symbol('bar')]));
 });

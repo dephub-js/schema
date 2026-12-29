@@ -1,12 +1,13 @@
-import { assertEqual, test } from '@dephub/assert';
+import { equal } from 'node:assert';
+import { test } from 'node:test';
 
 import { unknown } from './unknown.ts';
 
 await test('UnknownSchema', async () => {
   const UnknownSchema = unknown();
 
-  assertEqual(UnknownSchema.kind, 'UnknownSchema');
-  assertEqual(UnknownSchema.type, 'unknown');
+  equal(UnknownSchema.kind, 'UnknownSchema');
+  equal(UnknownSchema.type, 'unknown');
 
   const values = [
     'hello',
@@ -21,7 +22,7 @@ await test('UnknownSchema', async () => {
   ];
 
   for (const value of values) {
-    assertEqual(UnknownSchema.parse(value), value);
-    assertEqual(await UnknownSchema.parseAsync(value), value);
+    equal(UnknownSchema.parse(value), value);
+    equal(await UnknownSchema.parseAsync(value), value);
   }
 });

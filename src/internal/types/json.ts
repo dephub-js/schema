@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import type { BooleanSchema } from '#/core/primitives/boolean.ts';
 import type { NullSchema } from '#/core/primitives/null.ts';
 import type { NumberSchema } from '#/core/primitives/number/number.ts';
@@ -13,6 +14,7 @@ export type JSONSchema = LazySchema<
       NumberSchema,
       BooleanSchema,
       NullSchema,
+      // @ts-ignore TS5115
       ArraySchema<JSONSchema>,
       RecordSchema<StringSchema, JSONSchema>,
     ]
