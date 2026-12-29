@@ -1,7 +1,7 @@
 {
   "name": "@dephub/schema",
   "type": "module",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Type-safe, composable schema validation with first-class TypeScript/JavaScript inference, coercion, and async support.",
   "types": "./dist/index.d.ts",
   "main": "./dist/index.js",

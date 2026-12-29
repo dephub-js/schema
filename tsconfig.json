@@ -11,7 +11,7 @@
     "resolveJsonModule": true,
     "forceConsistentCasingInFileNames": true,
     "allowImportingTsExtensions": true,
-    "paths": { "#/*": ["./src/*"] }
+    "paths": { "#/*": ["./src/*"], "#internal/*": ["./src/internal/*"] }
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist"]

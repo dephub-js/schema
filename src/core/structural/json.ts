@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import type { JSONSchema } from '#internal/types/index.ts';
 
 import { boolean } from '#/core/primitives/boolean.ts';
@@ -20,6 +21,7 @@ import { array, union } from '#/core/utilities/schema.ts';
 export function json(): JSONSchema;
 export function json(message?: string): JSONSchema;
 export function json(message?: string): JSONSchema {
+  // @ts-ignore TS5115
   const schema: JSONSchema = lazy(() =>
     union([
       string(message),
